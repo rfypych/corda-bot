@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>0xrphy Bot v2</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="0xrphy-bot-v2">0xrphy Bot v2</h1>
+<blockquote>
+<p>Advanced Discord moderation &amp; utility bot with <strong>System Instructions</strong> feature. Built with Discord.js v14, JSON storage (NO MongoDB), and PM2 process management.</p>
+</blockquote>
+<h2 id="-features">✨ Features</h2>
+<ul>
+<li><strong>System Instructions</strong> — Set per-guild AI behavior instructions (owner only)</li>
+<li><strong>Full Moderation</strong> — Kick, ban, mute, unban, warn, warnings, clear, lockdown</li>
+<li><strong>Utility Commands</strong> — Help, ping, userinfo, serverinfo, avatar, poll, embed builder</li>
+<li><strong>Fun Commands</strong> — 8ball, coinflip, roll</li>
+<li><strong>System Commands</strong> — Bot info, restart, eval (all owner-only)</li>
+<li><strong>JSON Storage</strong> — No MongoDB/mongoose, pure file-based JSON storage</li>
+<li><strong>PM2 Ready</strong> — Auto-restart, graceful shutdown, ecosystem config</li>
+<li><strong>Prefix Commands</strong> — Legacy <code>!</code> prefix support alongside slash commands</li>
+</ul>
+<h2 id="-requirements">📦 Requirements</h2>
+<ul>
+<li><strong>Node.js 18+</strong> (20 recommended)</li>
+<li>A Discord Bot Token &amp; Application ID</li>
+<li>Your Discord User ID (for owner-only commands)</li>
+</ul>
+<h2 id="-setup">🚀 Setup</h2>
+<h3 id="1-clone--download">1. Clone / Download</h3>
+<pre><code class="language-bash"><span class="hljs-built_in">cd</span> /path/to/project
+</code></pre>
+<h3 id="2-install-dependencies">2. Install Dependencies</h3>
+<pre><code class="language-bash">npm install
+</code></pre>
+<h3 id="3-configure-environment">3. Configure Environment</h3>
+<pre><code class="language-bash"><span class="hljs-built_in">cp</span> .env.example .<span class="hljs-built_in">env</span>
+nano .<span class="hljs-built_in">env</span>
+</code></pre>
+<p>Fill in your real values:</p>
+<pre><code class="language-env">TOKEN=your_discord_bot_token_here
+CLIENT_ID=your_bot_application_id
+GUILD_ID=your_server_id
+OWNER_ID=your_discord_user_id
+BOT_PREFIX=!
+</code></pre>
+<h3 id="4-deploy-slash-commands">4. Deploy Slash Commands</h3>
+<pre><code class="language-bash">node deploy-commands.js
+</code></pre>
+<h3 id="5-start-the-bot">5. Start the Bot</h3>
+<pre><code class="language-bash">node index.js
+</code></pre>
+<p>Or with PM2:</p>
+<pre><code class="language-bash">pm2 start ecosystem.config.js
+pm2 save
+</code></pre>
+<h3 id="one-click-setup-ubuntu">One-Click Setup (Ubuntu)</h3>
+<pre><code class="language-bash">bash setup.sh
+</code></pre>
+<h2 id="-commands">📋 Commands</h2>
+<h3 id="️-moderation-requires-permissions">🛡️ Moderation (Requires Permissions)</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+<th>Permissions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/kick</code></td>
+<td>Kick a member</td>
+<td>KickMembers</td>
+</tr>
+<tr>
+<td><code>/ban</code></td>
+<td>Ban a member</td>
+<td>BanMembers</td>
+</tr>
+<tr>
+<td><code>/mute</code></td>
+<td>Timeout a member</td>
+<td>ModerateMembers</td>
+</tr>
+<tr>
+<td><code>/unban</code></td>
+<td>Unban a user</td>
+<td>BanMembers</td>
+</tr>
+<tr>
+<td><code>/warn</code></td>
+<td>Warn a member (JSON storage)</td>
+<td>ModerateMembers</td>
+</tr>
+<tr>
+<td><code>/warnings</code></td>
+<td>View a member's warnings</td>
+<td>ModerateMembers</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>Bulk delete messages (1-100)</td>
+<td>ManageMessages</td>
+</tr>
+<tr>
+<td><code>/lockdown</code></td>
+<td>Lock/unlock a channel</td>
+<td>ManageChannels</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-utility">🔧 Utility</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code></td>
+<td>View all commands by category</td>
+</tr>
+<tr>
+<td><code>/ping</code></td>
+<td>Check bot latency &amp; uptime</td>
+</tr>
+<tr>
+<td><code>/userinfo</code></td>
+<td>View user info, badges, roles</td>
+</tr>
+<tr>
+<td><code>/serverinfo</code></td>
+<td>View server stats &amp; info</td>
+</tr>
+<tr>
+<td><code>/avatar</code></td>
+<td>Get full-size user avatar</td>
+</tr>
+<tr>
+<td><code>/poll</code></td>
+<td>Create reaction polls (2-10 options)</td>
+</tr>
+<tr>
+<td><code>/embedbuilder</code></td>
+<td>Build custom embed messages</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-fun">🎮 Fun</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/8ball</code></td>
+<td>Ask the magic 8-ball</td>
+</tr>
+<tr>
+<td><code>/coinflip</code></td>
+<td>Flip a coin</td>
+</tr>
+<tr>
+<td><code>/roll</code></td>
+<td>Roll a dice (configurable max)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="️-system-owner-only">⚙️ System (Owner Only)</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/instruction set &lt;text&gt;</code></td>
+<td>Set system instruction for guild</td>
+</tr>
+<tr>
+<td><code>/instruction view</code></td>
+<td>View current system instruction</td>
+</tr>
+<tr>
+<td><code>/instruction clear</code></td>
+<td>Clear system instruction</td>
+</tr>
+<tr>
+<td><code>/botinfo</code></td>
+<td>View bot stats &amp; version</td>
+</tr>
+<tr>
+<td><code>/restart</code></td>
+<td>Restart the bot (PM2)</td>
+</tr>
+<tr>
+<td><code>/eval &lt;code&gt;</code></td>
+<td>Execute JavaScript code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-system-instructions-guide">📝 System Instructions Guide</h2>
+<p>The <strong>System Instructions</strong> feature is the core feature of this bot. It allows the bot owner to define custom behavior rules per guild.</p>
+<h3 id="how-it-works">How It Works</h3>
+<ol>
+<li>
+<p><strong>Set an instruction</strong> (owner only):</p>
+<pre><code>/instruction set You are a helpful assistant that speaks Indonesian. Always be friendly.
+</code></pre>
+</li>
+<li>
+<p><strong>View the instruction</strong> (anyone):</p>
+<pre><code>/instruction view
+</code></pre>
+</li>
+<li>
+<p><strong>Clear the instruction</strong> (owner only):</p>
+<pre><code>/instruction clear
+</code></pre>
+</li>
+</ol>
+<h3 id="storage">Storage</h3>
+<p>Instructions are stored in <code>data/instructions.json</code>:</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;guild_123456789&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;You are a helpful assistant that speaks Indonesian.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;guild_987654321&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;You are a security researcher assistant. Be professional.&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<ul>
+<li>Instructions are loaded on bot startup and displayed in console</li>
+<li>Instructions are cached in memory for fast access</li>
+<li>When bot is mentioned (<code>@bot</code>) and an instruction exists, it's referenced in the reply</li>
+<li>Files are saved on every set/clear operation</li>
+</ul>
+<h2 id="️-project-structure">🗂️ Project Structure</h2>
+<pre><code>0xrphy-bot/
+├── index.js              # Main entry point
+├── deploy-commands.js    # Slash command registration
+├── config.js             # Bot configuration
+├── package.json
+├── .env.example
+├── .gitignore
+├── setup.sh              # Ubuntu setup script
+├── ecosystem.config.js   # PM2 configuration
+├── handlers/
+│   ├── eventHandler.js
+│   └── commandHandler.js
+├── events/
+│   ├── ready.js
+│   ├── interactionCreate.js
+│   └── messageCreate.js
+├── commands/
+│   ├── moderation/        # kick, ban, mute, unban, warn, warnings, clear, lockdown
+│   ├── utility/          # help, ping, userinfo, serverinfo, avatar, poll, embedbuilder
+│   ├── fun/              # 8ball, coinflip, roll
+│   └── system/           # instruction, botinfo, restart, eval
+├── utils/
+│   ├── embed.js          # Embed builders
+│   ├── permissions.js    # Permission checks
+│   └── storage.js        # JSON file storage
+├── data/
+│   ├── instructions.json
+│   ├── warnings.json
+│   └── settings.json
+└── README.md
+</code></pre>
+<h2 id="️-vps-deployment">🖥️ VPS Deployment</h2>
+<ol>
+<li>Clone repo to your VPS</li>
+<li>Run <code>bash setup.sh</code></li>
+<li>Edit <code>.env</code> with your tokens</li>
+<li>Run <code>node deploy-commands.js</code></li>
+<li>Bot starts automatically with PM2</li>
+</ol>
+<h3 id="pm2-commands">PM2 Commands</h3>
+<pre><code class="language-bash">pm2 logs 0xrphy-bot    <span class="hljs-comment"># View logs</span>
+pm2 restart 0xrphy-bot  <span class="hljs-comment"># Manual restart</span>
+pm2 stop 0xrphy-bot     <span class="hljs-comment"># Stop bot</span>
+pm2 monit               <span class="hljs-comment"># Monitor</span>
+</code></pre>
+<h2 id="-license">📄 License</h2>
+<p>MIT — Built by <strong>0xrphy</strong></p>
+
+            
+            
+        </body>
+        </html>
